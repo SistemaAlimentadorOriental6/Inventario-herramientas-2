@@ -184,7 +184,7 @@ async function seleccionarCarrito(c: DetalleCarrito) {
     herramientas.value = res.items.map((item, idx) => ({
       id: idx + 1,
       codigo: item.referencia.trim(),
-      nombre: item.nombre_inteligente || item.descripcion.trim(),
+      nombre: item.nombre_inteligente?.trim() || item.descripcion.trim(), // un espacio invisible al inicio rompe el orden A-Z
       nombreOriginal: item.descripcion.trim(),
       marca: item.ext1.trim() || 'SIN MARCA',
       marcaOriginal: item.ext1.trim() || 'SIN MARCA',
