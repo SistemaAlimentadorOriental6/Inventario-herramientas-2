@@ -44,6 +44,7 @@ const busqueda = ref('')
 const filtroMarca = ref('Todas')
 const filtroNovedad = ref('Todas')
 const ordenCantidad = ref('default')
+const menuAbierto = ref<string | null>(null) // 'marca', 'novedad', 'orden'
 
 // Computed de herramientas filtradas - Usa las refs de arriba
 const herramientasFiltradas = computed(() => {
@@ -59,6 +60,7 @@ const herramientasFiltradas = computed(() => {
   }
   if (filtroMarca.value !== 'Todas') filtradas = filtradas.filter(h => h.marca === filtroMarca.value)
   if (filtroNovedad.value !== 'Todas') filtradas = filtradas.filter(h => h.novedad === filtroNovedad.value)
+  filtradas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }))
   if (ordenCantidad.value === 'mayor-menor') filtradas.sort((a, b) => b.cantidad - a.cantidad)
   else if (ordenCantidad.value === 'menor-mayor') filtradas.sort((a, b) => a.cantidad - b.cantidad)
   return filtradas
